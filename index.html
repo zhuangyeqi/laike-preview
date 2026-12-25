@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>抖音来客 · 商家入驻</title>
-    <link rel="stylesheet" href="https://lf3-static.bytednsdoc.com/obj/eden-cn/m-ljuhpssh/ljhwZthlaukjikulzlp/DouyinNumberABC/douyinNumber.css" />
     <style>
       @font-face { font-family: "Douyin Sans"; src: url("assets/fonts/DouyinSansBold.otf") format("opentype"); font-style: normal; font-weight: 700; font-display: swap; }
       :root {
@@ -16,7 +15,7 @@
         --line: #00183d14;
         --page-width: 1280px;
         --ease: cubic-bezier(.22, 1, .36, 1);
-        --arrow-asset: url("assets/figma-export/curated/industry-cta-arrow.svg");
+        --arrow-asset: url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20style%3D%22display%3A%20block%3B%22%20width%3D%2211.6663%22%20height%3D%229.99972%22%20viewBox%3D%220%200%2011.6663%209.99972%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20id%3D%22icon%22%20d%3D%22M0%204.99912C0%205.45936%200.373096%205.83245%200.833333%205.83245H8.82243L6.07747%208.57741C5.75204%208.90285%205.75204%209.43036%206.07747%209.75579C6.40293%2010.0809%206.93052%2010.0811%207.25586%209.75579L11.4225%205.58913C11.7275%205.28413%2011.7462%204.80152%2011.4795%204.47422L11.4225%204.41074L7.25586%200.244076C6.93042%20-0.0813598%206.40291%20-0.0813574%206.07747%200.244076C5.75204%200.569513%205.75204%201.09702%206.07747%201.42246L8.8208%204.16579H0.833333C0.373203%204.16579%200.000173319%204.53903%200%204.99912Z%22%20fill%3D%22%23387AFF%22%2F%3E%0A%3C%2Fsvg%3E%0A");
       }
 
       * { box-sizing: border-box; }
@@ -33,10 +32,9 @@
       .site-nav { display: flex; width: 100%; height: 100%; align-items: center; padding: 0 12px 0 24px; border: 1px solid rgb(255 255 255 / .9); border-radius: 999px; background: rgb(255 255 255 / .8); box-shadow: 0 16px 48px rgb(0 0 0 / .06); backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15); }
       .site-logo { width: 130.1333px; height: 32px; flex: 0 0 auto; transform-origin: left center; }
       .nav-links { display: flex; align-items: center; gap: 42px; margin-left: 80px; }
-      .nav-links a { position: relative; color: #000103d9; font-size: 16px; line-height: 40px; white-space: nowrap; }
-      .nav-links a::after { position: absolute; right: 50%; bottom: 4px; left: 50%; height: 2px; border-radius: 2px; background: var(--primary); content: ""; transition: right .32s var(--ease), left .32s var(--ease); }
-      .nav-links a:hover::after, .nav-links a.active::after { right: 18%; left: 18%; }
-      .nav-links a.active { color: var(--primary); font-weight: 500; }
+      .nav-links a { position: relative; color: #000103d9; font-size: 16px; line-height: 40px; white-space: nowrap; transition: color .2s ease; }
+      .nav-links a:hover { color: var(--primary); }
+      .nav-links a.active { color: var(--primary); font-weight: 600; }
       .nav-actions { display: flex; align-items: center; margin-left: auto; }
       .nav-button { display: inline-flex; height: 48px; align-items: center; justify-content: center; padding: 0 22px; border: 1px solid var(--primary); border-radius: 999px; color: var(--primary); background: transparent; font-size: 16px; font-weight: 500; white-space: nowrap; }
       .nav-download { position: relative; flex: 0 0 auto; }
@@ -59,28 +57,23 @@
       .nav-register-arrow { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; color: var(--primary); background: #fff; font-size: 18px; line-height: 1; opacity: 0; transform: translateX(-6px); transition: opacity .14s ease, transform .24s var(--ease); }
       .nav-register-slot.is-visible .nav-register-arrow { opacity: 1; transform: translateX(0); transition: opacity .32s .26s ease, transform .44s .22s var(--ease); }
 
-      .hero { position: relative; height: 581px; overflow: hidden; background: #edf7ff; }
+      .hero { position: relative; height: 606px; overflow: hidden; background: #f7faff; }
       .hero-stage { position: absolute; top: 0; left: 50%; width: 1680px; height: 606px; transform: translateX(-50%); transform-origin: top center; }
-      .hero-panel { position: absolute; z-index: 0; inset: 0; background: #f6faff; }
+      .hero-panel { position: absolute; z-index: 0; inset: 0; background: transparent; }
       .hero-panel[hidden] { display: none; }
       .hero-panel.is-active { z-index: 1; animation: hero-panel-enter .7s var(--ease) both; }
       .hero-panel.is-leaving { pointer-events: none; animation: hero-panel-exit .5s ease both; }
-      .hero-panel .hero-bg { inset: auto; top: 0; left: 0; height: 605px; object-fit: cover; animation: none; }
-      .hero-panel--traffic .hero-bg { top: 1px; }
-      .hero-panel--ai .hero-bg { top: 1px; left: 2px; width: 1679px; }
+      .hero-panel .hero-bg { top: 0; left: 50%; width: 1920px; height: 606px; object-fit: contain; transform: translateX(-50%); animation: none; }
+      .hero-video { display: block; background: #f7faff; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
       .hero-panel .hero-copy { animation: none; }
-      .hero-panel.is-active .hero-bg { animation: hero-art-enter .85s var(--ease) both; }
       .hero-panel.is-active .hero-copy h1 { animation: hero-title-enter .6s .08s var(--ease) both; }
       .hero-panel.is-active .hero-copy p { animation: hero-title-enter .6s .16s var(--ease) both; }
-      .hero-panel.is-leaving .hero-bg { animation: hero-art-exit .6s var(--ease) both; }
       .hero-panel.is-leaving .hero-copy { animation: hero-copy-exit .28s ease both; }
       @keyframes hero-panel-enter { from { opacity: 0; } to { opacity: 1; } }
       @keyframes hero-panel-exit { from { opacity: 1; } to { opacity: 0; } }
-      @keyframes hero-art-enter { from { transform: translateX(calc(var(--hero-direction, 1) * 44px)) scale(1.035); } to { transform: translateX(0) scale(1); } }
-      @keyframes hero-art-exit { from { transform: translateX(0) scale(1); } to { transform: translateX(calc(var(--hero-direction, 1) * -28px)) scale(1.015); } }
       @keyframes hero-title-enter { from { opacity: 0; transform: translateY(24px); filter: blur(1.5px); } 35% { filter: blur(0); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
       @keyframes hero-copy-exit { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-12px); } }
-      .hero-bg { position: absolute; z-index: 0; inset: 0; width: 1680px; height: 606px; max-width: none; animation: hero-enter 1.15s var(--ease) both; }
+      .hero-bg { position: absolute; z-index: 0; top: 0; left: 50%; width: 1920px; height: 606px; max-width: none; transform: translateX(-50%); }
       .hero-floor-light { position: absolute; z-index: 1; left: 256px; bottom: 0; width: 1099px; height: 296px; max-width: none; pointer-events: none; mix-blend-mode: screen; opacity: .72; animation: hero-light-enter 1.25s .08s var(--ease) both; }
       .hero-copy { position: absolute; z-index: 3; top: 234px; left: 200px; animation: hero-copy-enter .8s .12s var(--ease) both; }
       .hero-copy h1 { margin: 0; font-size: 56px; font-weight: 600; letter-spacing: 0; line-height: 72px; text-shadow: 0 4px 24px rgb(0 65 102 / .08); }
@@ -135,13 +128,15 @@
       .join-modal-art { position: absolute; top: 1px; bottom: 1px; left: 1px; width: 560px; overflow: hidden; border-radius: 47px 0 0 47px; background: #fef2ff; }
       .join-modal-layer { position: absolute; max-width: none; pointer-events: none; }
       .join-modal-main-art { position: absolute; top: 3.3973388671875px; left: 0; width: 560px; height: 544.6026611328125px; max-width: none; pointer-events: none; }
-      .join-modal-logo { position: absolute; top: 48px; left: 309px; width: 144.9004px; height: 44px; }
-      .join-modal-benefits { position: absolute; top: 364px; left: 58px; display: flex; width: 412px; height: 136px; flex-direction: column; align-items: flex-start; gap: 20px; white-space: nowrap; }
-      .join-modal-benefits span { display: flex; height: 32px; align-items: center; gap: 4px; color: var(--text-2); font-size: 16px; line-height: 28px; }
-      .join-modal-benefits img { width: 32px; height: 32px; object-fit: contain; }
+      .join-modal-logo { position: absolute; top: 48px; left: 58px; width: 144.9004px; height: 44px; }
+      .join-modal-benefits { position: absolute; top: 364px; left: 58px; display: flex; width: 412px; height: 124px; flex-direction: column; align-items: flex-start; gap: 20px; white-space: nowrap; }
+      .join-modal-benefits span { display: flex; height: 28px; align-items: center; gap: 4px; color: var(--text-2); font-size: 16px; line-height: 28px; }
+      .join-modal-benefits img { width: 28px; height: 28px; object-fit: contain; }
       .join-modal-panel { position: absolute; top: 0; right: 0; width: 581px; height: 100%; border-radius: 48px; background: #fff; }
       .join-modal-close { position: absolute; top: 24px; right: 24px; display: grid; width: 36px; height: 36px; padding: 0; place-items: center; border: 0; border-radius: 50%; background: #f7f8fa; color: #0e0e0f; font-size: 24px; line-height: 1; }
       .join-modal-close:hover { background: #eef1f4; }
+      .join-modal-close-icon { display: grid; width: 24px; height: 24px; place-items: center; }
+      .join-modal-close-icon img { width: 13.9999px; height: 13.9999px; }
       .join-modal-close:focus-visible, .join-modal button:focus-visible, .join-modal a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
       .join-modal-form { width: 342px; margin: 80px auto 0; }
       .join-modal-form h2 { margin: 0 0 32px; font-size: 24px; font-weight: 500; line-height: 28px; }
@@ -150,6 +145,99 @@
       .join-modal-form .hero-agreement { margin: 60px 0 20px; font-size: 14px; }
       .join-modal-form .hero-submit { height: 48px; }
       .join-modal-form .hero-login { margin-top: 40px; }
+
+      /* Shared local authentication preview, from Figma 19131:22017. */
+      .auth-form {
+        --my-ds-color-danger-normal: #fa2f44;
+        --my-ds-color-fill-hover: #eaecf0;
+        --my-ds-color-fill-gray: #f4f5f6;
+        --my-ds-color-primary-light-normal: #f0f6ff;
+        --my-ds-color-border-active: var(--primary);
+      }
+      .auth-form [hidden] { display: none !important; }
+      .hero-register.auth-form { padding: 22.5px 30.5px; }
+      .auth-heading { display: flex; height: 28px; align-items: center; gap: 12px; }
+      .auth-form .auth-heading h2 { margin: 0; white-space: nowrap; }
+      .auth-form:not([data-auth-view="register"]) .auth-heading { height: 36px; }
+      .auth-back { --my-ds-color-fill-hover: #fafbfd; display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: background-color .18s ease, border-color .18s ease; }
+      .auth-back-icon { position: relative; display: block; width: 24px; height: 24px; }
+      .auth-back-icon img { position: absolute; top: 5.5008px; left: 7.9992px; width: 7.49969px; height: 12.9997px; }
+      .auth-back:hover { background: var(--my-ds-color-fill-hover); }
+      .auth-back:active { border-color: var(--primary); background: var(--my-ds-color-primary-light-normal); }
+      .auth-form .hero-register-subtitle { margin: 8px 0 0; }
+      .hero-register .auth-credentials { margin-top: 24px; }
+      .join-modal-form.auth-form { position: relative; height: 388px; }
+      .join-modal-form .auth-credentials { margin-top: 32px; }
+      .auth-form[data-auth-view="login"] .auth-credentials { margin-top: 12px; }
+      .auth-tabs { display: flex; height: 41px; align-items: flex-start; gap: 32px; }
+      .auth-tab { position: relative; height: 33px; padding: 4px 0 7px; border: 0; background: transparent; color: var(--text-2); font-size: 14px; line-height: 22px; }
+      .auth-tab + .auth-tab { font-size: 16px; font-weight: 500; line-height: 24px; }
+      .auth-tab[aria-selected="true"] { color: var(--text); font-weight: 500; }
+      .auth-tab[aria-selected="true"]::after { position: absolute; bottom: 0; left: calc(50% - 15px); width: 30px; height: 3px; border-radius: 12px 12px 0 0; background: #0c0d0f; content: ""; }
+      .auth-tab:hover { color: var(--primary); }
+      .auth-tabs:not([hidden]) + .auth-fields { margin-top: 12px; }
+      .auth-form .hero-field { position: relative; height: 48px; border: 0; background: var(--my-ds-color-fill-gray); box-shadow: none; }
+      .auth-form .hero-field:hover { background: var(--my-ds-color-fill-hover); }
+      .auth-form .hero-field:focus-within { background: #fff; box-shadow: inset 0 0 0 1.5px var(--my-ds-color-border-active); }
+      .auth-form .hero-field.is-invalid, .auth-form .hero-field.is-invalid:focus-within { background: #fff; box-shadow: inset 0 0 0 1px var(--my-ds-color-danger-normal); }
+      .auth-form .hero-field input { padding: 0 12px; caret-color: var(--primary); }
+      .auth-form .hero-field input::placeholder { color: var(--text-3); }
+      .auth-field-group + .auth-field-group { margin-top: 20px; }
+      .auth-field-group.has-error + .auth-field-group { margin-top: 8px; }
+      .auth-error { margin: 4px 0 0; color: var(--my-ds-color-danger-normal); font-size: 12px; line-height: 18px; }
+      .auth-form .hero-code-button { padding: 0 12px; transition: color .18s ease; }
+      .auth-form .hero-code-button:hover:not(:disabled) { color: var(--primary-hover); }
+      .auth-form .hero-code-button:active:not(:disabled) { color: #2155c5; }
+      .auth-form .hero-code-button:disabled { cursor: default; color: var(--text-3); }
+      .auth-login-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 14px; line-height: 22px; }
+      .auth-text-button { padding: 0; border: 0; background: transparent; color: var(--primary); font-size: inherit; line-height: inherit; }
+      .auth-form .auth-recovery { color: var(--text-2); white-space: nowrap; }
+      .auth-form a:hover, .auth-text-button:hover { color: var(--primary-hover); }
+      .auth-form .auth-recovery:hover { color: var(--primary); }
+      .auth-form a:active, .auth-text-button:active { color: #2155c5; }
+      .auth-footer { position: absolute; right: 0; bottom: 0; left: 0; }
+      .hero-register .auth-footer { right: 30.5px; bottom: 22.5px; left: 30.5px; }
+      .auth-agreement-wrap { position: relative; }
+      .auth-form .hero-agreement { gap: 4px; margin: 0 0 12px; color: var(--text-2); font-size: 14px; line-height: 22px; white-space: nowrap; }
+      .join-modal-form[data-auth-view="register"] .hero-agreement { margin-bottom: 20px; }
+      .auth-check { display: grid; width: 22px; height: 22px; flex: 0 0 22px; place-items: center; }
+      .auth-form .hero-agreement input { position: relative; width: 18px; height: 18px; margin: 0; appearance: none; border: 2px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; transition: border-color .18s, background-color .18s, box-shadow .18s; }
+      .auth-form .hero-agreement input:hover { border: 1px solid var(--primary); box-shadow: 0 0 0 2px var(--my-ds-color-primary-light-normal); }
+      .auth-form .hero-agreement input:checked { border-color: var(--primary); background: var(--primary); }
+      .auth-form .hero-agreement input:checked::after { position: absolute; top: 1px; left: 4px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; content: ""; transform: rotate(45deg); }
+      .auth-form .hero-submit { position: relative; }
+      .auth-form .hero-submit:active { background: #2155c5; transform: none; }
+      .auth-form .hero-submit:disabled { cursor: wait; background: var(--primary); }
+      .auth-form .hero-submit[aria-busy="true"]::before { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border: 2px solid rgb(255 255 255 / .4); border-top-color: #fff; border-radius: 50%; content: ""; animation: auth-loading .75s linear infinite; }
+      @keyframes auth-loading { to { transform: rotate(360deg); } }
+      .auth-form .hero-login { gap: 18px; margin-top: 24px; font-size: 14px; line-height: 22px; white-space: nowrap; }
+      .join-modal-form .hero-login { margin-top: 40px; }
+      .auth-login-divider { width: 1px; height: 9.5px; flex: 0 0 1px; }
+      .auth-tooltip { position: absolute; z-index: 2; bottom: calc(100% + 4px); left: -10px; width: max-content; pointer-events: none; filter: drop-shadow(0 0 .5px rgb(16 17 20 / .08)) drop-shadow(0 0 2px rgb(16 17 20 / .04)) drop-shadow(0 4px 6px rgb(16 17 20 / .04)); }
+      .auth-tooltip-copy { display: block; padding: 9px 12px; border-radius: 12px; background: #0c0d0f; color: #fff; font-size: 14px; line-height: 22px; white-space: nowrap; }
+      .auth-tooltip-arrow { width: 18px; height: 6px; margin-left: 12px; transform: scaleY(-1); }
+      .auth-accounts { position: relative; height: 316px; margin-top: 12px; }
+      .auth-account-list { display: flex; height: 100%; flex-direction: column; gap: 4px; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; list-style: none; }
+      .auth-account-list::-webkit-scrollbar { display: none; }
+      .auth-account-list li { flex: 0 0 54px; }
+      .auth-account { display: flex; width: 100%; height: 54px; align-items: center; justify-content: space-between; gap: 8px; padding: 16px; border-radius: 16px; background: #f7f8fa; color: #101011; font-size: 14px; line-height: 22px; transition: color .18s ease, background-color .18s ease; }
+      .auth-account-copy { display: flex; min-width: 0; flex: 1; align-items: center; gap: 4px; }
+      .auth-account:has(.auth-account-tag) { gap: 2px; }
+      .auth-account-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .auth-account-tag { display: inline-flex; height: 20px; flex: 0 0 auto; align-items: center; padding: 0 6px; border-radius: 6px; color: var(--primary); background: rgb(5 155 255 / .06); font-size: 12px; line-height: 18px; }
+      .auth-account-arrow { position: relative; width: 20px; height: 20px; flex: 0 0 20px; }
+      .auth-account-arrow img { position: absolute; top: 4.584px; left: 7.084px; width: 6.24974px; height: 10.8331px; }
+      .auth-account-arrow-active { opacity: 0; }
+      .auth-form .auth-account:hover, .auth-form .auth-account:focus-visible { color: var(--primary); background: var(--my-ds-color-primary-light-normal); }
+      .auth-account:is(:hover, :focus-visible) .auth-account-arrow-normal { opacity: 0; }
+      .auth-account:is(:hover, :focus-visible) .auth-account-arrow-active { opacity: 1; }
+      .auth-account-fade { position: absolute; right: 0; bottom: 0; left: 0; width: 100%; height: 24px; pointer-events: none; }
+      .auth-form :is(button, a, input[type="checkbox"]):focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+      .auth-account:focus-visible { outline-offset: -2px; }
+      .auth-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      @media (prefers-reduced-motion: reduce) {
+        .auth-form *, .auth-form *::after, .auth-form *::before { transition: none !important; animation: none !important; }
+      }
 
       .page-section { overflow: hidden; padding: 82px 32px 96px; }
       .section-inner { width: var(--page-width); margin: 0 auto; }
@@ -198,7 +286,7 @@
       .case-detail { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: var(--case-description-lines, 3); margin: 8px 0 0; color: rgb(255 255 255 / .9); font-size: 14px; line-height: 22px; }
       .case-metrics { display: grid; grid-template-columns: 141px minmax(0, 1fr); margin-top: 20px; }
       .case-metrics span { display: block; color: rgb(255 255 255 / .9); font-size: 14px; line-height: 22px; white-space: nowrap; }
-      .case-metrics strong { display: flex; align-items: baseline; gap: 2px; margin-top: 2px; font-family: "Douyin Number ABC", "DouyinSans", "DIN Next LT Pro", sans-serif; font-size: 24px; font-weight: 700; line-height: 28px; white-space: nowrap; }
+      .case-metrics strong { display: flex; align-items: baseline; gap: 2px; margin-top: 2px; font-family: "Douyin Sans", "DIN Next LT Pro", sans-serif; font-size: 24px; font-weight: 700; line-height: 28px; white-space: nowrap; }
       .case-metrics small { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 500; line-height: 22px; }
       .case-card:hover .case-bg, .case-card:focus-visible .case-bg { filter: saturate(1.06) brightness(1.02); transform: scale(1.07) translate3d(calc(var(--mx, 0) * -4px), calc(var(--my, 0) * -4px), 0); }
 
@@ -232,8 +320,8 @@
       .industry-join { flex: 0 0 140px; justify-content: center; gap: 4px; width: 140px; margin-bottom: 5px; padding: 0 20px; }
       .industry-cta-arrow { position: relative; width: 20px; height: 20px; flex: 0 0 20px; }
       .industry-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
-      .industry-grid { display: grid; width: 1280px; grid-template-columns: repeat(4, 305px); gap: 20px; }
-      .industry-card { --bg: #fff8e7; position: relative; width: 305px; height: 340px; overflow: hidden; border-radius: 32px; background: var(--bg); isolation: isolate; translate: 0 0; transition: translate .58s var(--ease); }
+      .industry-grid { display: grid; width: 100%; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; }
+      .industry-card { --bg: #fff8e7; position: relative; width: 100%; min-width: 0; height: 340px; overflow: hidden; border-radius: 32px; background: var(--bg); isolation: isolate; translate: 0 0; transition: translate .58s var(--ease); }
       .industry-card[data-reveal] { filter: none; }
       .industry-card[data-reveal].visible { animation: industry-card-enter .82s var(--ease) var(--delay, 0ms) both; }
       .industry-card:not(.visible) .industry-copy > * { opacity: 0; transform: translateY(8px); }
@@ -251,10 +339,11 @@
       .industry-copy h3 { margin: 0 0 14px; font-size: 22px; font-weight: 600; }
       .industry-copy p { width: 150px; margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.65; }
       .industry-card:nth-child(1) { --bg: #fff7dd; }
-      .industry-copy { top: 50px; left: 40px; }
+      .industry-copy { top: 50px; right: 24px; left: clamp(24px, calc(50% - 112.5px), 40px); }
       .industry-copy h3 { margin-bottom: 20px; font-size: 24px; line-height: 34px; }
       .industry-copy p { width: 146px; font-size: 16px; line-height: 27px; }
-      .industry-visuals { position: absolute; inset: 0; pointer-events: none; }
+      /* Keep the original 305 x 340 composition; smaller cards scale every layer together. */
+      .industry-visuals { position: absolute; right: 0; bottom: 0; width: min(305px, 100%); aspect-ratio: 305 / 340; pointer-events: none; }
       .industry-visual-layer { position: absolute; display: block; max-width: none; transform: none; transform-origin: right bottom; }
       .industry-visual-layer--main { transition: transform .86s var(--ease); }
       .industry-card.is-current .industry-visual-layer--main { transform: translate3d(0, -2px, 0) scale(1.015); }
@@ -300,8 +389,10 @@
       .data-metric img { width: 120px; max-width: none; height: 120px; grid-row: 1 / 3; object-fit: contain; transform: translate(-38px, 14px); }
       .data-metric span { overflow: visible; color: var(--text-3); font-size: 13px; line-height: 21px; white-space: nowrap; }
       .data-metric strong { font-family: "Douyin Sans", sans-serif; font-size: 20px; font-weight: 700; line-height: 25px; white-space: nowrap; }
-      .channel-back { --eco-hover-x: 2px; --eco-hover-y: -3px; z-index: 1; top: 72.02569px; left: 244.07515px; width: 315.58716px; height: 400.79468px; }
-      .channel-front { --eco-hover-x: -6px; --eco-hover-y: -7px; z-index: 3; top: 38.48777px; left: 391.49104px; width: 343.02191px; height: 442.10715px; }
+      /* The updated artwork is cropped at the card bottom; open horizontally to keep that edge covered. */
+      .channel-back, .channel-front { object-fit: fill; }
+      .channel-back { --eco-hover-x: -10px; --eco-hover-y: 0px; z-index: 1; top: 74.96753px; left: 220.07520px; width: 316.65625px; height: 295.03247px; }
+      .channel-front { --eco-hover-x: 10px; --eco-hover-y: 0px; z-index: 3; top: 45px; left: 391.49072px; width: 343.02246px; height: 325px; }
       @media (hover: hover) and (pointer: fine) {
         .eco-card:hover .eco-piece, .eco-card:hover .data-metric { translate: var(--eco-hover-x, 0px) var(--eco-hover-y, 0px); }
       }
@@ -316,7 +407,7 @@
       @keyframes eco-enter-secondary { from { opacity: 0; transform: translateY(25px) var(--piece-transform, translateZ(0)) scale(.86); } to { opacity: 1; transform: translateY(0) var(--piece-transform, translateZ(0)); } }
 
       .onboarding { position: relative; overflow: hidden; isolation: isolate; padding: 60px 32px; scroll-margin-top: 44px; background: #fff; }
-      .onboarding-background { position: absolute; z-index: 0; top: 0; left: 50%; width: 1680px; height: 586px; transform: translateX(-50%); pointer-events: none; }
+      .onboarding-background { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
       .onboarding-background img { position: absolute; max-width: none; }
       .onboarding > .section-inner { position: relative; z-index: 1; }
       .onboarding [data-reveal], .onboarding [data-reveal].visible { opacity: 1; filter: none; transform: none; animation: none; }
@@ -330,7 +421,8 @@
       .steps-tabs button:not(.active):hover { color: var(--text); background: rgb(255 255 255 / .35); }
       .steps-tabs button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
       .step-panels { position: relative; height: 307px; }
-      .step-grid { position: absolute; inset: 0; display: grid; grid-template-columns: 413px 414px 413px; gap: 20px; }
+      .step-grid, .faq-layout { display: grid; grid-template-columns: 413px 414px 413px; gap: 20px; }
+      .step-grid { position: absolute; inset: 0; }
       .step-grid[hidden] { display: none; }
       .step-grid.is-active { z-index: 1; }
       .step-grid.is-entering .step-card { animation: steps-card-enter .52s var(--ease) calc(var(--step-order, 0) * 50ms) both; }
@@ -361,55 +453,54 @@
       .faq-header h2 { margin: 0; color: #1d2129; font-size: 40px; font-weight: 600; line-height: 58px; }
       .faq-header .outline-link { width: 140px; }
       .faq .outline-link { height: 48px; justify-content: center; gap: 4px; padding: 0; font-weight: 500; }
-      .faq-layout { display: grid; grid-template-columns: 325px 854px; gap: 100px; }
       .faq-intro .outline-link { width: 170px; margin-top: 24px; }
-      .faq-rule-arrow { -webkit-mask: url("assets/figma-export/curated/faq31-rule-arrow.svg") center / 20px 20px no-repeat; mask: url("assets/figma-export/curated/faq31-rule-arrow.svg") center / 20px 20px no-repeat; }
-      .faq-list { border-top: 0; scroll-margin-top: 104px; }
+      .faq-rule-arrow { -webkit-mask: url("data:image/svg+xml,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M4.1665%209.99912C4.1665%2010.4594%204.5396%2010.8325%204.99984%2010.8325L12.9889%2010.8325L10.244%2013.5774C9.91854%2013.9028%209.91854%2014.4304%2010.244%2014.7558C10.5694%2015.0809%2011.097%2015.0811%2011.4224%2014.7558L15.589%2010.5891C15.894%2010.2841%2015.9127%209.80152%2015.646%209.47422L15.589%209.41074L11.4224%205.24408C11.0969%204.91864%2010.5694%204.91864%2010.244%205.24408C9.91854%205.56951%209.91854%206.09702%2010.244%206.42246L12.9873%209.16579L4.99984%209.16579C4.53971%209.16579%204.16668%209.53903%204.1665%209.99912Z%22%20fill%3D%22%23387AFF%22%2F%3E%0A%3C%2Fsvg%3E%0A") center / 20px 20px no-repeat; mask: url("data:image/svg+xml,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M4.1665%209.99912C4.1665%2010.4594%204.5396%2010.8325%204.99984%2010.8325L12.9889%2010.8325L10.244%2013.5774C9.91854%2013.9028%209.91854%2014.4304%2010.244%2014.7558C10.5694%2015.0809%2011.097%2015.0811%2011.4224%2014.7558L15.589%2010.5891C15.894%2010.2841%2015.9127%209.80152%2015.646%209.47422L15.589%209.41074L11.4224%205.24408C11.0969%204.91864%2010.5694%204.91864%2010.244%205.24408C9.91854%205.56951%209.91854%206.09702%2010.244%206.42246L12.9873%209.16579L4.99984%209.16579C4.53971%209.16579%204.16668%209.53903%204.1665%209.99912Z%22%20fill%3D%22%23387AFF%22%2F%3E%0A%3C%2Fsvg%3E%0A") center / 20px 20px no-repeat; }
+      .faq-list { grid-column: 2 / -1; border-top: 0; scroll-margin-top: 104px; }
       .faq-item { box-shadow: inset 0 -.5px 0 #d3d9e0; }
       .faq-question { display: flex; width: 100%; min-height: 82px; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; border: 0; color: #000; background: transparent; text-align: left; font-size: 24px; font-weight: 600; line-height: 34px; transition: color .2s ease; }
       .faq-question:hover { color: var(--primary); }
       .faq-question:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 4px; }
-      .faq-chevron { width: 16px; height: 16px; flex: 0 0 16px; color: #161823; -webkit-mask: url("assets/figma-export/curated/faq31-chevron.svg") center / 16px 16px no-repeat; mask: url("assets/figma-export/curated/faq31-chevron.svg") center / 16px 16px no-repeat; transform: rotate(0deg); transition: transform .32s var(--ease), color .2s ease; }
+      .faq-chevron { width: 16px; height: 16px; flex: 0 0 16px; color: #161823; -webkit-mask: url("data:image/svg+xml,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M1.62639%205.29289C2.01691%204.90237%202.65008%204.90237%203.0406%205.29289L8.00016%2010.2525L12.9597%205.29289C13.3502%204.90237%2013.9834%204.90237%2014.3739%205.29289C14.7645%205.68342%2014.7645%206.31658%2014.3739%206.70711L8.70727%2012.3738C8.31675%2012.7643%207.68358%2012.7643%207.29306%2012.3738L1.62639%206.70711C1.23586%206.31658%201.23587%205.68342%201.62639%205.29289Z%22%20fill%3D%22%23161823%22%2F%3E%0A%3C%2Fsvg%3E%0A") center / 16px 16px no-repeat; mask: url("data:image/svg+xml,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M1.62639%205.29289C2.01691%204.90237%202.65008%204.90237%203.0406%205.29289L8.00016%2010.2525L12.9597%205.29289C13.3502%204.90237%2013.9834%204.90237%2014.3739%205.29289C14.7645%205.68342%2014.7645%206.31658%2014.3739%206.70711L8.70727%2012.3738C8.31675%2012.7643%207.68358%2012.7643%207.29306%2012.3738L1.62639%206.70711C1.23586%206.31658%201.23587%205.68342%201.62639%205.29289Z%22%20fill%3D%22%23161823%22%2F%3E%0A%3C%2Fsvg%3E%0A") center / 16px 16px no-repeat; transform: rotate(0deg); transition: transform .32s var(--ease), color .2s ease; }
       .faq-question[aria-expanded="true"] .faq-chevron { transform: rotate(180deg); }
       .faq-question:hover .faq-chevron { color: var(--primary); }
       .faq-answer { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; color: var(--text-2); font-size: 16px; line-height: 24px; transform: translate3d(0, -4px, 0); transition: grid-template-rows .48s var(--ease), opacity .24s ease, transform .4s var(--ease), visibility 0s linear .48s; }
       .faq-answer-inner { min-height: 0; overflow: hidden; }
       .faq-answer p { max-width: 846px; margin: 0; padding-bottom: 24px; }
       .faq-item.open .faq-answer { grid-template-rows: 1fr; visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
-      .join-banner { position: relative; height: 302px; margin-top: 91px; overflow: hidden; }
-      .join-banner-visual { position: absolute; top: 0; left: 50%; width: 1680px; height: 302px; transform: translateX(-50%); pointer-events: none; }
-      .footer-art { display: block; width: 1680px; height: 302px; max-width: none; }
-      .join-bar { position: relative; left: 4.5px; display: flex; width: 429px; height: 68px; align-items: center; justify-content: center; margin: 91px auto 0; overflow: hidden; isolation: isolate; border-radius: 999px; color: #fff; background: var(--primary); font-size: 24px; font-weight: 500; line-height: 36px; transition: transform .28s var(--ease); }
+      .join-banner { position: relative; z-index: 0; height: 317px; min-width: 0; margin: 0; overflow: visible; }
+      .join-banner-visual { position: absolute; top: -23px; left: -168px; width: 948.703125px; height: 347.870361px; pointer-events: none; }
+      .footer-art { display: block; width: 948.703125px; height: 347.870361px; max-width: none; object-fit: contain; }
+      .join-bar { position: absolute; z-index: 1; top: 125px; left: calc(50% - 176px); display: flex; width: 344px; height: 68px; align-items: center; justify-content: center; margin: 0; overflow: hidden; isolation: isolate; border-radius: 999px; color: #fff; background: var(--primary); font-size: 24px; font-weight: 500; line-height: 36px; transition: transform .28s var(--ease), background-color .2s ease; }
       .join-bar::before { position: absolute; z-index: -1; top: -50%; left: 0; width: 38%; height: 200%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .05) 20%, rgb(255 255 255 / .24) 50%, rgb(255 255 255 / .05) 80%, transparent); content: ""; pointer-events: none; transform: translate3d(-140%, 0, 0) skewX(-18deg); animation: join-bar-sheen 3s .3s ease-in-out infinite; }
       @keyframes join-bar-sheen { 0%, 8% { opacity: 0; transform: translate3d(-140%, 0, 0) skewX(-18deg); } 14% { opacity: 1; } 54% { opacity: 1; transform: translate3d(360%, 0, 0) skewX(-18deg); } 60%, 100% { opacity: 0; transform: translate3d(360%, 0, 0) skewX(-18deg); } }
       .join-bar > span { position: absolute; right: 10px; display: grid; width: 48px; height: 48px; overflow: hidden; place-items: center; border-radius: 50%; color: var(--primary); background: #fff; }
       .join-arrow-track { position: relative; display: block; width: 37px; height: 37px; }
-      .join-arrow-track .ui-arrow { position: absolute; top: 0; left: 0; width: 37px; height: 37px; -webkit-mask: url("assets/figma-export/curated/footer31-cta-arrow.svg") center / 37px 37px no-repeat; mask: url("assets/figma-export/curated/footer31-cta-arrow.svg") center / 37px 37px no-repeat; -webkit-mask-size: 37px 37px; mask-size: 37px 37px; }
+      .join-arrow-track .ui-arrow { position: absolute; top: 0; left: 0; width: 37px; height: 37px; -webkit-mask: url("data:image/svg+xml,%3Csvg%20width%3D%2237%22%20height%3D%2237%22%20viewBox%3D%220%200%2037%2037%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M7.69189%2018.4599C7.69189%2019.3095%208.38069%2019.9983%209.23036%2019.9983L23.9795%2019.9983L18.9118%2025.0659C18.311%2025.6667%2018.311%2026.6406%2018.9118%2027.2414C19.5127%2027.8417%2020.4867%2027.842%2021.0873%2027.2414L28.7796%2019.5491C29.3427%2018.986%2029.3771%2018.0951%2028.8848%2017.4908L28.7796%2017.3736L21.0873%209.68132C20.4865%209.08051%2019.5127%209.08052%2018.9118%209.68132C18.311%2010.2821%2018.311%2011.256%2018.9118%2011.8568L23.9765%2016.9214L9.23036%2016.9214C8.38088%2016.9214%207.69221%2017.6105%207.69189%2018.4599Z%22%20fill%3D%22%23387AFF%22%2F%3E%0A%3C%2Fsvg%3E%0A") center / 37px 37px no-repeat; mask: url("data:image/svg+xml,%3Csvg%20width%3D%2237%22%20height%3D%2237%22%20viewBox%3D%220%200%2037%2037%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M7.69189%2018.4599C7.69189%2019.3095%208.38069%2019.9983%209.23036%2019.9983L23.9795%2019.9983L18.9118%2025.0659C18.311%2025.6667%2018.311%2026.6406%2018.9118%2027.2414C19.5127%2027.8417%2020.4867%2027.842%2021.0873%2027.2414L28.7796%2019.5491C29.3427%2018.986%2029.3771%2018.0951%2028.8848%2017.4908L28.7796%2017.3736L21.0873%209.68132C20.4865%209.08051%2019.5127%209.08052%2018.9118%209.68132C18.311%2010.2821%2018.311%2011.256%2018.9118%2011.8568L23.9765%2016.9214L9.23036%2016.9214C8.38088%2016.9214%207.69221%2017.6105%207.69189%2018.4599Z%22%20fill%3D%22%23387AFF%22%2F%3E%0A%3C%2Fsvg%3E%0A") center / 37px 37px no-repeat; -webkit-mask-size: 37px 37px; mask-size: 37px 37px; }
       .join-arrow-track .join-arrow-copy { left: -48px; }
       @keyframes join-arrow-roll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(48px, 0, 0); } }
       @media (hover: hover) and (pointer: fine) {
-        .join-bar:hover { transform: translateY(-2px); }
+        .join-bar:hover { background-color: var(--primary-hover); transform: translateY(-2px); }
         .join-bar:hover .join-arrow-track { will-change: transform; animation: join-arrow-roll .55s linear infinite; }
       }
       .join-bar:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; }
       .join-bar:active { transform: translateY(0) scale(.985); transition-duration: .12s; }
 
-      .footer { position: relative; padding: 26px 32px 32px; color: #6c737a; }
-      .footer-card { position: relative; display: flex; width: var(--page-width); min-height: 166px; align-items: flex-start; justify-content: space-between; margin: 0 auto; }
-      .footer-copy { width: 384px; margin-left: 4px; }
+      .footer { position: relative; padding: 80px 0 32px; color: #6c737a; }
+      .footer-card { position: relative; left: 3.5px; display: grid; grid-template-columns: 324px minmax(0, 1fr) 308px; width: 1377px; height: 317px; align-items: center; margin: 0 auto; padding: 0 53px 0 46px; overflow: hidden; isolation: isolate; border-radius: 32px; background: #fff; box-shadow: 0 10px 60px rgb(0 0 0 / .06); }
+      .footer-copy { position: relative; z-index: 1; width: 324px; margin: .5px 0 0; }
       .footer-logo { width: 176px; height: 40px; object-fit: contain; object-position: left center; }
-      .footer-copy p { max-width: 384px; margin: 21px 0 0; font-size: 16px; line-height: 28px; }
-      .footer-benefits { display: flex; width: 380px; align-items: center; justify-content: space-between; margin-top: 21px; white-space: nowrap; }
+      .footer-copy p { width: 324px; margin: 21px 0 0; font-size: 16px; line-height: 28px; }
+      .footer-benefits { display: flex; width: 317px; align-items: center; justify-content: space-between; margin-top: 21px; white-space: nowrap; }
       .footer-benefit { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; line-height: 28px; }
       .footer-benefit img { width: 24px; height: 24px; flex: 0 0 24px; object-fit: contain; }
-      .qr-group { display: flex; width: 308px; align-items: flex-start; justify-content: space-between; gap: 36px; margin-top: 4px; }
+      .qr-group { position: relative; z-index: 1; display: flex; width: 308px; align-items: flex-start; justify-content: space-between; gap: 36px; margin: 0; }
       .qr { display: flex; width: 128px; flex: 0 0 128px; flex-direction: column; align-items: center; text-align: center; }
       .qr:first-child { padding-top: .5px; }
       .qr:nth-child(2) { width: 144px; flex-basis: 144px; }
       .qr-box { display: block; width: 123px; height: 123px; }
       .qr span { display: block; margin-top: 7px; font-size: 16px; line-height: 28px; white-space: nowrap; }
       .qr:nth-child(2) span { margin-top: 8px; }
-      .legal { display: flex; width: var(--page-width); align-items: center; justify-content: center; gap: 12px; margin: 73px auto 0; color: #a8abb2; font-size: 12px; line-height: 18px; white-space: nowrap; }
+      .legal { display: flex; width: var(--page-width); align-items: center; justify-content: center; gap: 12px; margin: 28px auto 0; color: #a8abb2; font-size: 12px; line-height: 18px; white-space: nowrap; }
       .legal-divider { width: 1px; height: 11px; flex: 0 0 1px; }
       .legal a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
       @media (prefers-reduced-motion: reduce) {
@@ -467,15 +558,15 @@
       <section class="hero" id="top" data-section>
         <div class="hero-stage">
           <div class="hero-panel hero-panel--support is-active" id="hero-panel-support" role="tabpanel" aria-labelledby="hero-tab-support" aria-hidden="false" tabindex="0">
-            <img class="hero-bg" src="assets/figma-export/curated/banner-support.png" width="1680" height="605" alt="" fetchpriority="high" />
+            <video class="hero-bg hero-video" width="1920" height="606" muted playsinline preload="none" poster="assets/videos/banner-support-poster.png" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback><source src="assets/videos/banner-support.mp4" type="video/mp4" /></video>
             <div class="hero-copy"><h1>新商扶持 快速成长</h1><p>免费抖音企业号蓝V认证，提供1v1运营指导</p></div>
           </div>
           <div class="hero-panel hero-panel--traffic" id="hero-panel-traffic" role="tabpanel" aria-labelledby="hero-tab-traffic" aria-hidden="true" tabindex="-1" inert hidden>
-            <img class="hero-bg" src="assets/figma-export/curated/banner-traffic.png" width="1680" height="605" alt="" />
+            <video class="hero-bg hero-video" width="1920" height="606" muted playsinline preload="none" poster="assets/videos/banner-traffic-poster.png" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback><source src="assets/videos/banner-traffic.mp4" type="video/mp4" /></video>
             <div class="hero-copy"><h1>精准引流，拓客源</h1><p>背靠抖音6亿日活用户，精准筛选同城高质量客群</p></div>
           </div>
           <div class="hero-panel hero-panel--ai" id="hero-panel-ai" role="tabpanel" aria-labelledby="hero-tab-ai" aria-hidden="true" tabindex="-1" inert hidden>
-            <img class="hero-bg" src="assets/figma-export/curated/banner-ai.png" width="1679" height="605" alt="" />
+            <video class="hero-bg hero-video" width="1920" height="606" muted playsinline preload="none" poster="assets/videos/banner-ai-poster.png" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback><source src="assets/videos/banner-ai.mp4" type="video/mp4" /></video>
             <div class="hero-copy"><h1>AI创作 上热门</h1><p>丰富的运营工具，一键生成爆款引流视频</p></div>
           </div>
           <div class="hero-tabs" role="tablist" aria-label="平台优势">
@@ -483,14 +574,24 @@
             <button class="hero-tab" id="hero-tab-traffic" type="button" role="tab" aria-controls="hero-panel-traffic" aria-selected="false" tabindex="-1">精准引流</button>
             <button class="hero-tab" id="hero-tab-ai" type="button" role="tab" aria-controls="hero-panel-ai" aria-selected="false" tabindex="-1">AI创作</button>
           </div>
-          <form class="hero-register" action="#" onsubmit="return false">
-            <h2>免费入驻抖音来客</h2>
+          <form class="hero-register auth-form" data-auth-view="register" action="#" novalidate>
+            <div class="auth-heading"><button class="auth-back" type="button" aria-label="返回入驻" hidden inert><span class="auth-back-icon" aria-hidden="true"><img src="assets/figma-export/curated/login41-back.svg" width="7.49969" height="12.9997" alt="" /></span></button><h2>免费入驻抖音来客</h2></div>
             <p class="hero-register-subtitle">已入驻商户验证手机号后可立即登录</p>
-            <label class="hero-field"><span class="hero-country"><span class="hero-country-label">CN +86</span><img class="hero-country-chevron" src="assets/figma-export/curated/country-chevron-down.svg" width="16" height="16" alt="" aria-hidden="true" /></span><input type="tel" inputmode="numeric" autocomplete="tel" aria-label="手机号码" placeholder="请输入手机号码" /></label>
-            <label class="hero-field"><input type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="手机验证码" placeholder="请输入手机号码" /><button class="hero-code-button" type="button">发送验证码</button></label>
-            <label class="hero-agreement"><input type="checkbox" /><span>已阅读并同意<a href="#faq">用户协议</a>和<a href="#faq">隐私条款</a></span></label>
-            <button class="hero-submit" type="submit">立即入驻</button>
-            <div class="hero-login"><span>已有账号？<a href="#onboarding">立即登录</a></span><span>原号已无法使用？</span></div>
+            <div class="auth-credentials">
+              <div class="auth-tabs" role="tablist" aria-label="登录方式" hidden inert><button class="auth-tab" type="button" role="tab" aria-selected="true">手机登录</button><button class="auth-tab" type="button" role="tab" aria-selected="false" tabindex="-1">邮箱登录</button></div>
+              <div class="auth-fields">
+                <div class="auth-field-group"><label class="hero-field"><span class="hero-country"><span class="hero-country-label">CN +86</span><img class="hero-country-chevron" src="assets/figma-export/curated/country-chevron-down.svg" width="16" height="16" alt="" aria-hidden="true" /></span><input data-auth-identity type="tel" inputmode="numeric" autocomplete="tel-national" aria-label="手机号码" placeholder="请输入手机号码" maxlength="11" /></label><p class="auth-error" role="alert" hidden></p></div>
+                <div class="auth-field-group"><div class="hero-field"><input data-auth-secret type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="验证码" placeholder="请输入手机号码" maxlength="6" /><button class="hero-code-button" type="button">发送验证码</button></div><p class="auth-error" role="alert" hidden></p></div>
+              </div>
+              <div class="auth-login-tools" hidden inert><button class="auth-text-button" data-auth-method type="button">密码登录</button><a class="auth-recovery" href="https://life.douyin.com/" target="_blank" rel="noopener noreferrer" aria-label="原号已无法使用？前往抖音来客找回账号">原号已无法使用？</a></div>
+            </div>
+            <div class="auth-accounts" hidden inert></div>
+            <div class="auth-footer">
+              <div class="auth-agreement-wrap"><label class="hero-agreement"><span class="auth-check"><input type="checkbox" aria-label="已阅读并同意用户协议和隐私条款" /></span><span>已阅读并同意<a href="https://lf26-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/life-service/b199f843-052a-432a-9347-76a8a12bc985.html" target="_blank" rel="noopener noreferrer">用户协议</a>和<a href="https://lf26-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/life-service/e3a3bc7d-4c80-4995-bfc9-cda2459f9ab3.html" target="_blank" rel="noopener noreferrer">隐私条款</a></span></label><div class="auth-tooltip" role="tooltip" hidden inert><span class="auth-tooltip-copy">请先同意用户协议再登录</span><img class="auth-tooltip-arrow" src="assets/figma-export/curated/login41-tooltip-arrow.svg" width="18" height="6" alt="" /></div></div>
+              <button class="hero-submit" type="submit">立即入驻</button>
+              <div class="hero-login"><span>已有账号？<button class="auth-text-button" data-auth-login type="button">立即登录</button></span><img class="auth-login-divider" src="assets/figma-export/curated/login41-divider.svg" width="1" height="9.5" alt="" /><a class="auth-recovery" href="https://life.douyin.com/" target="_blank" rel="noopener noreferrer" aria-label="原号已无法使用？前往抖音来客找回账号">原号已无法使用？</a></div>
+            </div>
+            <p class="auth-status" role="status" aria-live="polite" aria-atomic="true"></p>
           </form>
         </div>
       </section>
@@ -539,10 +640,10 @@
             <a class="outline-link industry-join" href="#onboarding" data-reveal data-open-register>立即入驻<span class="ui-arrow industry-cta-arrow" aria-hidden="true"></span></a>
           </div>
           <div class="industry-grid" data-stagger>
-            <article class="industry-card industry-card--mist" data-depth data-reveal><div class="industry-copy"><h3>吃喝玩乐</h3><p>美食、休闲娱乐、运<br />动健身、丽人、<br />电影文娱...</p></div><div class="industry-visuals" aria-hidden="true"><img class="industry-visual-layer" data-figma-node="20792:41063" src="assets/figma-export/industry-aligned/layer-41063.png" style="left: 0.00000px; top: 0.00000px; width: 226.01416px; height: 148.55176px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41064" src="assets/figma-export/industry-aligned/layer-41064.png" style="left: 0.00000px; top: 0.00000px; width: 271.00024px; height: 181.49219px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41065" src="assets/figma-export/industry-aligned/layer-41065.png" style="left: 0.00000px; top: 227.34375px; width: 134.73096px; height: 112.65625px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41066" src="assets/figma-export/industry-aligned/layer-41066.png" style="left: 0.00000px; top: 76.87402px; width: 243.06641px; height: 263.12598px" alt="" /><img class="industry-visual-layer industry-visual-layer--main" data-figma-node="20792:41067" src="assets/figma-export/industry-aligned/layer-41067.png" style="left: 94.04785px; top: 54.80078px; width: 210.95215px; height: 285.19922px" alt="" /></div></article>
-            <article class="industry-card" data-depth data-reveal><div class="industry-copy"><h3>便捷生活</h3><p>亲子、结婚、宠物、房产、汽车服务</p></div><div class="industry-visuals" aria-hidden="true"><img class="industry-visual-layer industry-visual-layer--main" data-figma-node="20792:41075" src="assets/figma-export/industry-aligned/layer-41075.png" style="left: 67.00036px; top: 56.89453px; width: 237.99964px; height: 283.10547px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41079" src="assets/figma-export/industry-aligned/layer-41079.png" style="left: 0.00000px; top: 0.00000px; width: 214.06079px; height: 179.59375px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41080" src="assets/figma-export/industry-aligned/layer-41080.png" style="left: 0.00000px; top: 0.00000px; width: 271.00037px; height: 181.49219px" alt="" /></div></article>
-            <article class="industry-card" data-depth data-reveal><div class="industry-copy"><h3>旅游出行</h3><p>住宿、旅游、出行等<br />多样服务</p></div><div class="industry-visuals" aria-hidden="true"><img class="industry-visual-layer industry-visual-layer--main" data-figma-node="20792:41052" src="assets/figma-export/industry-aligned/layer-41052.png" style="left: 63.00000px; top: 110.00000px; width: 242.00000px; height: 230.00000px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41056" src="assets/figma-export/industry-aligned/layer-41056.png" style="left: 169.73767px; top: 36.27344px; width: 135.26233px; height: 135.87598px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41057" src="assets/figma-export/industry-aligned/layer-41057.png" style="left: 29.18909px; top: 27.28418px; width: 275.81091px; height: 224.06836px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41058" src="assets/figma-export/industry-aligned/layer-41058.png" style="left: 0.00000px; top: 0.00000px; width: 214.06079px; height: 179.59375px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41059" src="assets/figma-export/industry-aligned/layer-41059.png" style="left: 0.00000px; top: 0.00000px; width: 271.00037px; height: 181.49219px" alt="" /></div></article>
-            <article class="industry-card" data-depth data-reveal><div class="industry-copy"><h3>教育医疗</h3><p>医疗美容健康、教育<br />培训</p></div><div class="industry-visuals" aria-hidden="true"><img class="industry-visual-layer industry-visual-layer--main" data-figma-node="20792:41039" src="assets/figma-export/industry-aligned/layer-41039.png" style="left: 88.00024px; top: 69.63477px; width: 216.99976px; height: 270.36523px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41043" src="assets/figma-export/industry-aligned/layer-41043.png" style="left: 0.00000px; top: 222.67480px; width: 134.20325px; height: 117.32520px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41044" src="assets/figma-export/industry-aligned/layer-41044.png" style="left: 0.00000px; top: 0.00000px; width: 214.06079px; height: 179.59375px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41045" src="assets/figma-export/industry-aligned/layer-41045.png" style="left: 0.00000px; top: 0.00000px; width: 271.00037px; height: 181.49219px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41046" src="assets/figma-export/industry-aligned/layer-41046.png" style="left: 0.00000px; top: 78.33594px; width: 256.00000px; height: 261.66406px" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41047" src="assets/figma-export/industry-aligned/layer-41047.png" style="left: 152.06873px; top: 142.00000px; width: 152.93127px; height: 198.00000px" alt="" /></div></article>
+            <article class="industry-card industry-card--mist" data-merchants="1000w+" data-customers="150+" data-sales="1.2w+" data-depth data-reveal><div class="industry-copy"><h3>吃喝玩乐</h3><p>美食、休闲娱乐、运<br />动健身、丽人、<br />电影文娱...</p></div><div class="industry-visuals" aria-hidden="true"><img class="industry-visual-layer" data-figma-node="20792:41063" src="assets/figma-export/industry-aligned/layer-41063.png" style="left: 0.0000000000%; top: 0.0000000000%; width: 74.1030032787%; height: 43.6916941176%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41064" src="assets/figma-export/industry-aligned/layer-41064.png" style="left: 0.0000000000%; top: 0.0000000000%; width: 88.8525377049%; height: 53.3800558824%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41065" src="assets/figma-export/industry-aligned/layer-41065.png" style="left: 0.0000000000%; top: 66.8658088235%; width: 44.1740852459%; height: 33.1341911765%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41066" src="assets/figma-export/industry-aligned/layer-41066.png" style="left: 0.0000000000%; top: 22.6100058824%; width: 79.6939049180%; height: 77.3899941176%" alt="" /><img class="industry-visual-layer industry-visual-layer--main" data-figma-node="20792:41067" src="assets/figma-export/industry-aligned/layer-41067.png" style="left: 30.8353606557%; top: 16.1178764706%; width: 69.1646393443%; height: 83.8821235294%" alt="" /></div></article>
+            <article class="industry-card" data-merchants="200w+" data-customers="100+" data-sales="1.3w+" data-depth data-reveal><div class="industry-copy"><h3>便捷生活</h3><p>亲子、结婚、宠物、房产、汽车服务</p></div><div class="industry-visuals" aria-hidden="true"><img class="industry-visual-layer industry-visual-layer--main" data-figma-node="20792:41075" src="assets/figma-export/industry-aligned/layer-41075.png" style="left: 21.9673311475%; top: 16.7336852941%; width: 78.0326688525%; height: 83.2663147059%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41079" src="assets/figma-export/industry-aligned/layer-41079.png" style="left: 0.0000000000%; top: 0.0000000000%; width: 70.1838655738%; height: 52.8216911765%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41080" src="assets/figma-export/industry-aligned/layer-41080.png" style="left: 0.0000000000%; top: 0.0000000000%; width: 88.8525803279%; height: 53.3800558824%" alt="" /></div></article>
+            <article class="industry-card" data-merchants="60w+" data-customers="100+" data-sales="1.8w+" data-depth data-reveal><div class="industry-copy"><h3>旅游出行</h3><p>住宿、旅游、出行等<br />多样服务</p></div><div class="industry-visuals" aria-hidden="true"><img class="industry-visual-layer industry-visual-layer--main" data-figma-node="20792:41052" src="assets/figma-export/industry-aligned/layer-41052.png" style="left: 20.6557377049%; top: 32.3529411765%; width: 79.3442622951%; height: 67.6470588235%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41056" src="assets/figma-export/industry-aligned/layer-41056.png" style="left: 55.6516950820%; top: 10.6686588235%; width: 44.3483049180%; height: 39.9635235294%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41057" src="assets/figma-export/industry-aligned/layer-41057.png" style="left: 9.5701934426%; top: 8.0247588235%; width: 90.4298065574%; height: 65.9024588235%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41058" src="assets/figma-export/industry-aligned/layer-41058.png" style="left: 0.0000000000%; top: 0.0000000000%; width: 70.1838655738%; height: 52.8216911765%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41059" src="assets/figma-export/industry-aligned/layer-41059.png" style="left: 0.0000000000%; top: 0.0000000000%; width: 88.8525803279%; height: 53.3800558824%" alt="" /></div></article>
+            <article class="industry-card" data-merchants="30w+" data-customers="60+" data-sales="1.1w+" data-depth data-reveal><div class="industry-copy"><h3>教育医疗</h3><p>医疗美容健康、教育<br />培训</p></div><div class="industry-visuals" aria-hidden="true"><img class="industry-visual-layer industry-visual-layer--main" data-figma-node="20792:41039" src="assets/figma-export/industry-aligned/layer-41039.png" style="left: 28.8525377049%; top: 20.4808147059%; width: 71.1474622951%; height: 79.5191852941%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41043" src="assets/figma-export/industry-aligned/layer-41043.png" style="left: 0.0000000000%; top: 65.4925882353%; width: 44.0010655738%; height: 34.5074117647%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41044" src="assets/figma-export/industry-aligned/layer-41044.png" style="left: 0.0000000000%; top: 0.0000000000%; width: 70.1838655738%; height: 52.8216911765%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41045" src="assets/figma-export/industry-aligned/layer-41045.png" style="left: 0.0000000000%; top: 0.0000000000%; width: 88.8525803279%; height: 53.3800558824%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41046" src="assets/figma-export/industry-aligned/layer-41046.png" style="left: 0.0000000000%; top: 23.0399823529%; width: 83.9344262295%; height: 76.9600176471%" alt="" /><img class="industry-visual-layer" data-figma-node="20792:41047" src="assets/figma-export/industry-aligned/layer-41047.png" style="left: 49.8586000000%; top: 41.7647058824%; width: 50.1414000000%; height: 58.2352941176%" alt="" /></div></article>
           </div>
         </div>
       </section>
@@ -554,16 +655,16 @@
             <article class="eco-card tools" tabindex="0" data-reveal><div class="eco-copy"><h3>高效经营</h3><p>抖音来客提供商品管理、权限管理等<br />全套经营工具，助力高效经营</p></div><div class="eco-stage"><img class="eco-piece toolbox-back secondary-piece" data-figma-node="20792:40580" src="assets/figma-export/curated/toolbox27-40580.png" alt="" /><img class="eco-piece toolbox-middle tertiary-piece" data-figma-node="20792:40581" src="assets/figma-export/curated/toolbox27-40581.png" alt="" /><img class="eco-piece toolbox-shadow primary-piece" data-figma-node="20792:40582" src="assets/figma-export/curated/toolbox27-40582.png" alt="" /><img class="eco-piece toolbox-main primary-piece" data-figma-node="20792:40583" src="assets/figma-export/curated/toolbox27-40583.png" alt="商家经营面板" /></div></article>
             <article class="eco-card promo" tabindex="0" data-reveal><div class="eco-copy"><h3>流量推广</h3><p>超多营销推广工具，同城引流更轻松</p></div><div class="eco-stage"><img class="eco-piece traffic-main primary-piece" data-figma-node="20792:40493" src="assets/figma-export/curated/eco29-40493.png" alt="流量推广工具" /><img class="eco-piece traffic-avatar-male secondary-piece" src="assets/figma-export/curated/流量推广-5.png" alt="合作达人头像" /><img class="eco-piece traffic-location secondary-piece" data-figma-node="20792:40494" src="assets/figma-export/curated/eco29-40494.png" alt="本地推广" /><img class="eco-piece traffic-flame tertiary-piece" data-figma-node="20792:40531" src="assets/figma-export/curated/eco29-40531.png" alt="热门推广" /><img class="eco-piece traffic-avatar-female tertiary-piece" src="assets/figma-export/curated/流量推广-4.png" alt="合作达人头像" /></div></article>
             <article class="eco-card data" tabindex="0" data-reveal><div class="eco-copy"><h3>数据监控</h3><p>流量、订单数据全掌控，指引经营风向标</p></div><div class="eco-stage"><img class="eco-piece data-main primary-piece" data-figma-node="20792:40551" src="assets/figma-export/curated/eco29-40551.png" alt="数据监控面板" /><div class="data-metric left secondary-piece"><img src="assets/figma-export/curated/数据监控-1.png" alt="" /><span>成交金额</span><strong>97,570</strong></div><div class="data-metric right tertiary-piece"><img src="assets/figma-export/curated/数据监控-2.png" alt="" /><span>核销金额</span><strong>64,897</strong></div></div></article>
-            <article class="eco-card channels" tabindex="0" data-reveal><div class="eco-copy"><h3>多渠道、多形式获客</h3><p>分享店铺日常和环境，就能在抖音触达你的<br />顾客，吸引顾客到店</p></div><div class="eco-stage"><img class="eco-piece channel-back secondary-piece" data-figma-node="20792:40571" src="assets/figma-export/curated/eco29-40571.png" alt="团购内容页" /><img class="eco-piece channel-front primary-piece" data-figma-node="20792:40573" src="assets/figma-export/curated/eco29-40573.png" alt="本地生活内容页" /></div></article>
+            <article class="eco-card channels" tabindex="0" data-reveal><div class="eco-copy"><h3>多渠道、多形式获客</h3><p>分享店铺日常和环境，就能在抖音触达你的<br />顾客，吸引顾客到店</p></div><div class="eco-stage"><img class="eco-piece channel-back secondary-piece" data-figma-node="19970:9194" src="assets/figma-export/curated/channels44-back@2x.png" alt="团购内容页" /><img class="eco-piece channel-front primary-piece" data-figma-node="19970:9196" src="assets/figma-export/curated/channels44-front@2x.png" alt="本地生活内容页" /></div></article>
           </div>
         </div>
       </section>
 
       <section class="onboarding" id="onboarding" data-section>
         <div class="onboarding-background" aria-hidden="true" data-figma-node="20884:188558">
-          <img src="assets/figma-export/curated/onboarding34-bg-8925@1.5x.png" data-figma-node="19970:8925" style="left: 1px; top: 0; width: 1679px; height: 586px" alt="" />
-          <img src="assets/figma-export/curated/onboarding34-bg-8926@2x.png" data-figma-node="19970:8926" style="left: 0; top: -46px; width: 1067.50439453125px; height: 635.660888671875px" alt="" />
-          <img src="assets/figma-export/curated/onboarding34-bg-8927@2x.png" data-figma-node="19970:8927" style="left: 1343px; top: 183px; width: 337px; height: 483px" alt="" />
+          <img src="assets/figma-export/curated/onboarding34-bg-8925@1.5x.png" data-figma-node="19970:8925" style="left: 0; top: 0; width: 100%; height: 100%" alt="" />
+          <img src="assets/figma-export/curated/onboarding34-bg-8926@2x.png" data-figma-node="19970:8926" style="left: 0; top: -7.84982935%; width: 63.54192825%; height: 108.47455438%" alt="" />
+          <img src="assets/figma-export/curated/onboarding34-bg-8927@2x.png" data-figma-node="19970:8927" style="left: 79.94047619%; top: 31.22866894%; width: 20.05952381%; height: 82.42320819%" alt="" />
         </div>
         <div class="section-inner">
           <div class="section-head"><div data-reveal><h2>最快 5 分钟，即可入驻抖音来客</h2></div><a class="outline-link" href="#faq" data-reveal data-open-register>立即入驻<span class="ui-arrow" aria-hidden="true"></span></a></div>
@@ -599,15 +700,15 @@
           </div>
         </div>
       </section>
-      <section class="join-banner" aria-label="立即入驻抖音来客">
-        <div class="join-banner-visual" aria-hidden="true"><img class="footer-art" src="assets/figma-export/curated/footer31-hands@1.5x.png" width="1680" height="302" decoding="async" data-reveal alt="" /></div>
-        <a class="join-bar" href="#onboarding" data-open-register>立即入驻 <span aria-hidden="true"><span class="join-arrow-track"><span class="ui-arrow"></span><span class="ui-arrow join-arrow-copy"></span></span></span></a>
-      </section>
     </main>
 
     <footer class="footer" id="footer" data-section>
-      <div class="footer-card" data-reveal>
-        <div class="footer-copy"><img class="footer-logo" src="assets/figma-export/curated/footer31-logo@4x.png" width="176" height="40" alt="抖音来客" /><p>抖音来客是抖音生活服务商家经营平台，商家入驻后将团购商品展现给用户，帮助商家提升线下交易额。</p><div class="footer-benefits"><span class="footer-benefit"><img src="assets/figma-export/curated/footer31-benefit-traffic@4x.png" width="24" height="24" alt="" />新商流量补贴</span><span class="footer-benefit"><img src="assets/figma-export/curated/footer31-benefit-bluev@4x.png" width="24" height="24" alt="" />蓝V认证</span><span class="footer-benefit"><img src="assets/figma-export/curated/footer31-benefit-guide@4x.png" width="24" height="24" alt="" />1V1专属指导</span></div></div>
+      <div class="footer-card" data-figma-node="21431:4180" data-reveal>
+        <div class="footer-copy" data-figma-node="21431:4192"><img class="footer-logo" src="assets/figma-export/curated/footer31-logo@4x.png" width="176" height="40" alt="抖音来客" /><p>抖音来客是抖音生活服务商家经营平台，将团购商品展现给用户，提升商家线下交易额</p><div class="footer-benefits"><span class="footer-benefit"><img src="assets/figma-export/curated/footer31-benefit-traffic@4x.png" width="24" height="24" alt="" />流量补贴</span><span class="footer-benefit"><img src="assets/figma-export/curated/footer31-benefit-bluev@4x.png" width="24" height="24" alt="" />蓝V认证</span><span class="footer-benefit"><img src="assets/figma-export/curated/footer31-benefit-guide@4x.png" width="24" height="24" alt="" />1V1指导</span></div></div>
+        <div class="join-banner" aria-label="立即入驻抖音来客">
+          <div class="join-banner-visual" aria-hidden="true"><img class="footer-art" data-figma-node="21431:4181" src="assets/figma-export/curated/footer49-ribbon@3x.png" width="948.703125" height="347.870361" decoding="async" alt="" /></div>
+          <a class="join-bar" data-figma-node="21431:4186" href="#onboarding" data-open-register>立即入驻 <span aria-hidden="true"><span class="join-arrow-track"><span class="ui-arrow"></span><span class="ui-arrow join-arrow-copy"></span></span></span></a>
+        </div>
         <div class="qr-group"><div class="qr"><img class="qr-box" src="assets/figma-export/curated/footer31-qr-app@3x.png" width="123" height="123" alt="抖音来客 App 二维码" /><span>下载抖音来客APP</span></div><div class="qr"><img class="qr-box" src="assets/figma-export/curated/footer31-qr-official@3x.png" width="123" height="123" alt="抖音生活服务公众号二维码" /><span>抖音生活服务公众号</span></div></div>
       </div>
       <div class="legal"><span>京ICP备16016397号-3</span><img class="legal-divider" src="assets/figma-export/curated/footer31-legal-divider.svg" alt="" /><span>北京抖音科技有限公司</span><img class="legal-divider" src="assets/figma-export/curated/footer31-legal-divider.svg" alt="" /><span>北京市海淀区中关村南大街36号12号楼16层1611号</span><img class="legal-divider" src="assets/figma-export/curated/footer31-legal-divider.svg" alt="" /><span>客服热线：950529</span><img class="legal-divider" src="assets/figma-export/curated/footer31-legal-divider.svg" alt="" /><a href="https://lf3-static.bytednsdoc.com/obj/eden-cn/ljpcylz-lmps/ljhwZthlaukjlkulzlp/pc/login/chengdusuojiansuode.pdf" target="_blank" rel="noopener noreferrer">运营主体：成都所见所得科技有限公司</a></div>
@@ -623,38 +724,110 @@
           <img class="join-modal-layer" data-figma-node="20881:188266" src="assets/figma-export/curated/modal33-188266.png" style="left: 0px; top: 106.0294189453125px; width: 469.0361328125px; height: 441.9705810546875px" alt="" />
           <img class="join-modal-layer" data-figma-node="20881:188267" src="assets/figma-export/curated/modal33-188267.png" style="left: 0px; top: 303.92724609375px; width: 277.611328125px; height: 244.07275390625px" alt="" />
           <img class="join-modal-layer" data-figma-node="20881:188268" src="assets/figma-export/curated/modal33-188268.png" style="left: 0px; top: 0px; width: 378px; height: 234px" alt="" />
-          <div class="join-modal-benefits"><span><img src="assets/figma-export/curated/modal33-188271.png" width="32" height="32" alt="" />新商流量补贴</span><span><img src="assets/figma-export/curated/modal33-188287.png" width="32" height="32" alt="" />蓝V认证</span><span><img src="assets/figma-export/curated/modal33-188293.png" width="32" height="32" alt="" />1V1专属指导</span></div>
+          <div class="join-modal-benefits"><span><img src="assets/figma-export/curated/modal33-188271.png" width="28" height="28" alt="" />新商流量补贴</span><span><img src="assets/figma-export/curated/modal33-188287.png" width="28" height="28" alt="" />蓝V认证</span><span><img src="assets/figma-export/curated/modal33-188293.png" width="28" height="28" alt="" />1V1专属指导</span></div>
           <img class="join-modal-layer join-modal-main-art" data-figma-node="20881:188298" src="assets/figma-export/curated/modal33-188298.png" style="left: 0px; top: 3.3973388671875px; width: 560px; height: 544.6026611328125px" alt="" />
           <img class="join-modal-logo" data-figma-node="20881:188313" src="assets/figma-export/curated/modal33-188313.png" width="145" height="44" alt="" />
         </div>
         <div class="join-modal-panel">
-          <button class="join-modal-close" type="button" aria-label="关闭入驻弹窗">×</button>
-          <form class="join-modal-form" action="#" onsubmit="return false">
-            <h2 id="joinModalTitle">免费入驻抖音来客</h2>
-            <label class="hero-field"><span class="hero-country"><span class="hero-country-label">CN +86</span><img class="hero-country-chevron" src="assets/figma-export/curated/country-chevron-down.svg" width="16" height="16" alt="" aria-hidden="true" /></span><input type="tel" inputmode="numeric" autocomplete="tel" aria-label="弹窗手机号码" placeholder="请输入手机号码" /></label>
-            <label class="hero-field"><input type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="弹窗手机验证码" placeholder="请输入手机号码" /><button class="hero-code-button" type="button">发送验证码</button></label>
-            <label class="hero-agreement"><input type="checkbox" /><span>已阅读并同意<a href="#faq">用户协议</a>和<a href="#faq">隐私条款</a></span></label>
-            <button class="hero-submit" type="submit">立即入驻</button>
-            <div class="hero-login"><span>已有账号？<a href="#onboarding">立即登录</a></span><span>原号已无法使用？</span></div>
+          <button class="join-modal-close" type="button" aria-label="关闭入驻弹窗"><span class="join-modal-close-icon" aria-hidden="true"><img src="assets/figma-export/curated/feedback42-close.svg" width="13.9999" height="13.9999" alt="" /></span></button>
+          <form class="join-modal-form auth-form" data-auth-view="register" action="#" novalidate>
+            <div class="auth-heading"><button class="auth-back" type="button" aria-label="返回入驻" hidden inert><span class="auth-back-icon" aria-hidden="true"><img src="assets/figma-export/curated/login41-back.svg" width="7.49969" height="12.9997" alt="" /></span></button><h2>免费入驻抖音来客</h2></div>
+            <p class="hero-register-subtitle" hidden inert>已入驻商户验证手机号后可立即登录</p>
+            <div class="auth-credentials">
+              <div class="auth-tabs" role="tablist" aria-label="登录方式" hidden inert><button class="auth-tab" type="button" role="tab" aria-selected="true">手机登录</button><button class="auth-tab" type="button" role="tab" aria-selected="false" tabindex="-1">邮箱登录</button></div>
+              <div class="auth-fields">
+                <div class="auth-field-group"><label class="hero-field"><span class="hero-country"><span class="hero-country-label">CN +86</span><img class="hero-country-chevron" src="assets/figma-export/curated/country-chevron-down.svg" width="16" height="16" alt="" aria-hidden="true" /></span><input data-auth-identity type="tel" inputmode="numeric" autocomplete="tel-national" aria-label="手机号码" placeholder="请输入手机号码" maxlength="11" /></label><p class="auth-error" role="alert" hidden></p></div>
+                <div class="auth-field-group"><div class="hero-field"><input data-auth-secret type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="验证码" placeholder="请输入手机号码" maxlength="6" /><button class="hero-code-button" type="button">发送验证码</button></div><p class="auth-error" role="alert" hidden></p></div>
+              </div>
+              <div class="auth-login-tools" hidden inert><button class="auth-text-button" data-auth-method type="button">密码登录</button><a class="auth-recovery" href="https://life.douyin.com/" target="_blank" rel="noopener noreferrer" aria-label="原号已无法使用？前往抖音来客找回账号">原号已无法使用？</a></div>
+            </div>
+            <div class="auth-accounts" hidden inert></div>
+            <div class="auth-footer">
+              <div class="auth-agreement-wrap"><label class="hero-agreement"><span class="auth-check"><input type="checkbox" aria-label="已阅读并同意用户协议和隐私条款" /></span><span>已阅读并同意<a href="https://lf26-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/life-service/b199f843-052a-432a-9347-76a8a12bc985.html" target="_blank" rel="noopener noreferrer">用户协议</a>和<a href="https://lf26-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/life-service/e3a3bc7d-4c80-4995-bfc9-cda2459f9ab3.html" target="_blank" rel="noopener noreferrer">隐私条款</a></span></label><div class="auth-tooltip" role="tooltip" hidden inert><span class="auth-tooltip-copy">请先同意用户协议再登录</span><img class="auth-tooltip-arrow" src="assets/figma-export/curated/login41-tooltip-arrow.svg" width="18" height="6" alt="" /></div></div>
+              <button class="hero-submit" type="submit">立即入驻</button>
+              <div class="hero-login"><span>已有账号？<button class="auth-text-button" data-auth-login type="button">立即登录</button></span><img class="auth-login-divider" src="assets/figma-export/curated/login41-divider.svg" width="1" height="9.5" alt="" /><a class="auth-recovery" href="https://life.douyin.com/" target="_blank" rel="noopener noreferrer" aria-label="原号已无法使用？前往抖音来客找回账号">原号已无法使用？</a></div>
+            </div>
+            <p class="auth-status" role="status" aria-live="polite" aria-atomic="true"></p>
           </form>
         </div>
       </div>
     </dialog>
 
+    <template id="authAccountTemplate"><ul class="auth-account-list"><li><a class="auth-account" href="https://life.douyin.com/" target="_blank" rel="noopener noreferrer"><span class="auth-account-copy"><span class="auth-account-name">当劳北京(总部)有限责任公司</span><span class="auth-account-tag">我创建的</span></span><span class="auth-account-arrow" aria-hidden="true"><img class="auth-account-arrow-normal" src="assets/figma-export/curated/login41-account-arrow.svg" width="6.24974" height="10.8331" alt="" /><img class="auth-account-arrow-active" src="assets/figma-export/curated/login41-account-arrow-active.svg" width="6.24974" height="10.8331" alt="" /></span></a></li><li><a class="auth-account" href="https://life.douyin.com/" target="_blank" rel="noopener noreferrer"><span class="auth-account-copy"><span class="auth-account-name">汉堡王淮海路APM分店</span></span><span class="auth-account-arrow" aria-hidden="true"><img class="auth-account-arrow-normal" src="assets/figma-export/curated/login41-account-arrow.svg" width="6.24974" height="10.8331" alt="" /><img class="auth-account-arrow-active" src="assets/figma-export/curated/login41-account-arrow-active.svg" width="6.24974" height="10.8331" alt="" /></span></a></li><li><a class="auth-account" href="https://life.douyin.com/" target="_blank" rel="noopener noreferrer"><span class="auth-account-copy"><span class="auth-account-name">汉堡王北京总部</span><span class="auth-account-tag">我创建的</span></span><span class="auth-account-arrow" aria-hidden="true"><img class="auth-account-arrow-normal" src="assets/figma-export/curated/login41-account-arrow.svg" width="6.24974" height="10.8331" alt="" /><img class="auth-account-arrow-active" src="assets/figma-export/curated/login41-account-arrow-active.svg" width="6.24974" height="10.8331" alt="" /></span></a></li><li><a class="auth-account" href="https://life.douyin.com/" target="_blank" rel="noopener noreferrer"><span class="auth-account-copy"><span class="auth-account-name">当劳北京(总部)有限责任公司</span></span><span class="auth-account-arrow" aria-hidden="true"><img class="auth-account-arrow-normal" src="assets/figma-export/curated/login41-account-arrow.svg" width="6.24974" height="10.8331" alt="" /><img class="auth-account-arrow-active" src="assets/figma-export/curated/login41-account-arrow-active.svg" width="6.24974" height="10.8331" alt="" /></span></a></li><li><a class="auth-account" href="https://life.douyin.com/" target="_blank" rel="noopener noreferrer"><span class="auth-account-copy"><span class="auth-account-name">M-stand漕河泾印象城店</span></span><span class="auth-account-arrow" aria-hidden="true"><img class="auth-account-arrow-normal" src="assets/figma-export/curated/login41-account-arrow.svg" width="6.24974" height="10.8331" alt="" /><img class="auth-account-arrow-active" src="assets/figma-export/curated/login41-account-arrow-active.svg" width="6.24974" height="10.8331" alt="" /></span></a></li><li><a class="auth-account" href="https://life.douyin.com/" target="_blank" rel="noopener noreferrer"><span class="auth-account-copy"><span class="auth-account-name">星巴克长宁龙之梦分店</span></span><span class="auth-account-arrow" aria-hidden="true"><img class="auth-account-arrow-normal" src="assets/figma-export/curated/login41-account-arrow.svg" width="6.24974" height="10.8331" alt="" /><img class="auth-account-arrow-active" src="assets/figma-export/curated/login41-account-arrow-active.svg" width="6.24974" height="10.8331" alt="" /></span></a></li><li><a class="auth-account" href="https://life.douyin.com/" target="_blank" rel="noopener noreferrer"><span class="auth-account-copy"><span class="auth-account-name">星巴克长宁龙之梦分店</span></span><span class="auth-account-arrow" aria-hidden="true"><img class="auth-account-arrow-normal" src="assets/figma-export/curated/login41-account-arrow.svg" width="6.24974" height="10.8331" alt="" /><img class="auth-account-arrow-active" src="assets/figma-export/curated/login41-account-arrow-active.svg" width="6.24974" height="10.8331" alt="" /></span></a></li></ul><img class="auth-account-fade" src="assets/figma-export/curated/login41-list-fade.png" width="296" height="24" alt="" aria-hidden="true" /></template>
+
     <script>
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const navLinks = [...document.querySelectorAll('.nav-links a')];
+      const selectNavLink = selected => navLinks.forEach(link => {
+        const active = link === selected;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      const syncNavSelection = () => {
+        const hash = location.hash || '#top';
+        const current = navLinks.find(link => link.classList.contains('active') && link.getAttribute('href') === hash);
+        selectNavLink(current || navLinks.find(link => link.getAttribute('href') === hash) || navLinks[0]);
+      };
+      navLinks.forEach(link => link.addEventListener('click', event => {
+        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) selectNavLink(link);
+      }));
+      addEventListener('hashchange', syncNavSelection);
+      syncNavSelection();
       // Each tab owns a complete banner; the shared registration form stays mounted.
       const heroTabs = [...document.querySelectorAll('.hero-tab')];
       const heroPanels = heroTabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
       const heroTabList = document.querySelector('.hero-tabs');
       let heroIndex = 0;
       let heroTransitionTimer = 0;
+      const heroSection = document.querySelector('.hero');
+      const heroVideos = heroPanels.map(panel => panel.querySelector('.hero-video'));
+      const completedHeroVideos = new Set();
+      heroVideos.forEach((video, index) => {
+        video.addEventListener('ended', () => completedHeroVideos.add(index));
+      });
+      const heroMotionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+      const heroInitialBounds = heroSection.getBoundingClientRect();
+      let heroInViewport = heroInitialBounds.bottom > 0 && heroInitialBounds.top < innerHeight;
+      let heroPageSuspended = false;
+      const syncHeroPlayback = () => {
+        heroVideos.forEach((video, index) => {
+          const shouldPlay = index === heroIndex && !completedHeroVideos.has(index) && !video.ended && heroInViewport && !document.hidden && !heroPageSuspended && !heroMotionPreference.matches;
+          if (!shouldPlay) {
+            video.pause();
+            return;
+          }
+          video.muted = true;
+          video.defaultMuted = true;
+          video.playsInline = true;
+          video.preload = 'auto';
+          if (video.paused) {
+            // Muted playback may still be declined by browser policy; the original poster stays visible.
+            const playback = video.play();
+            if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+          }
+        });
+      };
+      const heroPlaybackObserver = new IntersectionObserver(entries => {
+        heroInViewport = entries.some(entry => entry.isIntersecting);
+        syncHeroPlayback();
+      });
+      heroPlaybackObserver.observe(heroSection);
+      document.addEventListener('visibilitychange', syncHeroPlayback);
+      heroMotionPreference.addEventListener?.('change', syncHeroPlayback);
+      addEventListener('pagehide', () => { heroPageSuspended = true; syncHeroPlayback(); });
+      addEventListener('pageshow', () => { heroPageSuspended = false; syncHeroPlayback(); });
+      syncHeroPlayback();
       const selectHero = (index) => {
-        if (index === heroIndex) return;
+        if (index === heroIndex) { syncHeroPlayback(); return; }
         clearTimeout(heroTransitionTimer);
         const outgoing = heroIndex;
         heroTabList.closest('.hero-stage').style.setProperty('--hero-direction', index > heroIndex ? '1' : '-1');
         heroIndex = index;
+        // A newly selected banner plays once from the beginning, then retains its final frame.
+        completedHeroVideos.delete(index);
+        heroVideos[index].pause();
+        heroVideos[index].currentTime = 0;
         heroTabList.dataset.activeTab = String(index);
         heroTabs.forEach((tab, tabIndex) => {
           const selected = tabIndex === index;
@@ -670,6 +843,7 @@
           panel.classList.toggle('is-active', selected);
           panel.classList.toggle('is-leaving', leaving);
         });
+        syncHeroPlayback();
         if (!reduced) {
           heroTransitionTimer = setTimeout(() => {
             heroPanels.forEach((panel, panelIndex) => {
@@ -693,6 +867,266 @@
           heroTabs[nextIndex].focus();
         });
       });
+      // Local interaction preview only: no credentials or SMS requests leave this page.
+      const authControllers = new Map();
+      const authCooldowns = new Map();
+      const authIssuedCodes = new Set();
+      const authPreviewCode = '4874';
+      document.querySelectorAll('.auth-form').forEach((form, index) => {
+        const find = selector => form.querySelector(selector);
+        const title = find('h2');
+        const back = find('.auth-back');
+        const subtitle = find('.hero-register-subtitle');
+        const credentials = find('.auth-credentials');
+        const tabs = [...form.querySelectorAll('.auth-tab')];
+        const identity = find('[data-auth-identity]');
+        const country = find('.hero-country');
+        const secret = find('[data-auth-secret]');
+        const codeButton = find('.hero-code-button');
+        const tools = find('.auth-login-tools');
+        const methodButton = find('[data-auth-method]');
+        const footer = find('.auth-footer');
+        const agreement = find('input[type="checkbox"]');
+        const tooltip = find('.auth-tooltip');
+        const submit = find('.hero-submit');
+        const bottomLinks = find('.hero-login');
+        const accountPanel = find('.auth-accounts');
+        const status = find('.auth-status');
+        const accountTemplate = document.getElementById('authAccountTemplate');
+        accountPanel.append(accountTemplate.content.cloneNode(true));
+        const list = find('.auth-account-list');
+        const fade = find('.auth-account-fade');
+        let view = 'register', channel = 'phone', password = false;
+        let busyTimer = 0;
+        const drafts = { phone: { identity: '', secret: '' }, email: { identity: '', secret: '' } };
+        const unique = `auth-${index}`;
+        title.id = form.classList.contains('join-modal-form') ? 'joinModalTitle' : `${unique}-title`;
+        form.setAttribute('aria-labelledby', title.id);
+        tooltip.id = `${unique}-agreement-tip`;
+        accountPanel.id = `${unique}-accounts`;
+        credentials.id = `${unique}-credentials`;
+        list.setAttribute('aria-label', '选择门店账号');
+        tabs.forEach((tab, tabIndex) => {
+          tab.id = `${unique}-tab-${tabIndex}`;
+          tab.setAttribute('aria-controls', credentials.id + '-fields');
+        });
+        find('.auth-fields').id = credentials.id + '-fields';
+        [identity, secret].forEach((input, fieldIndex) => {
+          input.id = `${unique}-field-${fieldIndex}`;
+          const error = input.closest('.auth-field-group').querySelector('.auth-error');
+          error.id = `${input.id}-error`;
+          input.setAttribute('aria-invalid', 'false');
+        });
+        const setHidden = (node, hidden) => {
+          node.hidden = hidden;
+          node.toggleAttribute('inert', hidden);
+        };
+        const announce = message => { status.textContent = message; };
+        const errorFor = (input, message = '') => {
+          const group = input.closest('.auth-field-group');
+          const error = group.querySelector('.auth-error');
+          error.textContent = message;
+          error.hidden = !message;
+          group.classList.toggle('has-error', Boolean(message));
+          group.querySelector('.hero-field').classList.toggle('is-invalid', Boolean(message));
+          input.setAttribute('aria-invalid', String(Boolean(message)));
+          if (message) input.setAttribute('aria-describedby', error.id);
+          else input.removeAttribute('aria-describedby');
+        };
+        const hideAgreementTip = () => {
+          setHidden(tooltip, true);
+          agreement.removeAttribute('aria-describedby');
+        };
+        const cancelBusy = () => {
+          clearTimeout(busyTimer);
+          busyTimer = 0;
+          submit.disabled = false;
+          submit.removeAttribute('aria-busy');
+          submit.textContent = view === 'register' ? '立即入驻' : '立即登录';
+        };
+        const key = () => `${channel}:${identity.value.trim().toLowerCase()}`;
+        const validIdentity = () => channel === 'email'
+          ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identity.value.trim())
+          : /^1[3-9]\d{9}$/.test(identity.value);
+        const validateIdentity = () => {
+          const empty = !identity.value.trim();
+          const message = validIdentity() ? '' : channel === 'email'
+            ? (empty ? '邮箱地址不能为空' : '请输入正确的邮箱地址')
+            : (empty ? '手机号码不能为空' : '请输入正确的手机号码');
+          errorFor(identity, message);
+          return !message;
+        };
+        const syncCooldown = () => {
+          const remaining = Math.max(0, Math.ceil(((authCooldowns.get(key()) || 0) - Date.now()) / 1000));
+          codeButton.disabled = remaining > 0;
+          codeButton.textContent = remaining ? `${remaining}s` : (authIssuedCodes.has(key()) ? '重新发送' : '发送验证码');
+          codeButton.setAttribute('aria-label', remaining ? `${remaining}秒后可重新发送验证码` : codeButton.textContent);
+        };
+        const syncFade = () => { fade.hidden = list.scrollTop + list.clientHeight >= list.scrollHeight - 1; };
+        const saveDraft = () => { drafts[channel] = { identity: identity.value, secret: password ? '' : secret.value }; };
+        const refresh = (focus = '') => {
+          form.dataset.authView = view;
+          form.dataset.authChannel = channel;
+          form.dataset.authMethod = password ? 'password' : 'code';
+          const login = view === 'login', accounts = view === 'accounts';
+          title.textContent = accounts ? '选择门店账号' : login ? '登录抖音来客' : '免费入驻抖音来客';
+          back.setAttribute('aria-label', accounts ? '返回登录' : '返回入驻');
+          setHidden(back, view === 'register');
+          setHidden(subtitle, view !== 'register' || form.classList.contains('join-modal-form'));
+          setHidden(credentials, accounts);
+          setHidden(tabs[0].parentElement, !login);
+          setHidden(tools, !login);
+          setHidden(footer, accounts);
+          setHidden(bottomLinks, view !== 'register');
+          setHidden(accountPanel, !accounts);
+          setHidden(country, channel !== 'phone');
+          identity.type = channel === 'email' ? 'email' : 'tel';
+          identity.inputMode = channel === 'email' ? 'email' : 'numeric';
+          identity.autocomplete = channel === 'email' ? 'username' : 'tel-national';
+          identity.maxLength = channel === 'email' ? 254 : 11;
+          identity.placeholder = channel === 'email' ? '请输入邮箱地址' : '请输入手机号码';
+          identity.setAttribute('aria-label', channel === 'email' ? '邮箱地址' : '手机号码');
+          secret.type = password ? 'password' : 'text';
+          secret.inputMode = password ? 'text' : 'numeric';
+          secret.autocomplete = password ? 'current-password' : 'one-time-code';
+          secret.maxLength = password ? 64 : 6;
+          secret.placeholder = password ? '请输入密码' : '请输入手机号码';
+          secret.setAttribute('aria-label', password ? '登录密码' : '验证码');
+          setHidden(codeButton, password);
+          methodButton.textContent = password ? '验证码登录' : '密码登录';
+          tabs.forEach((tab, tabIndex) => {
+            const selected = tabIndex === (channel === 'email' ? 1 : 0);
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+          });
+          const fields = find('.auth-fields');
+          if (login) {
+            fields.setAttribute('role', 'tabpanel');
+            fields.setAttribute('aria-labelledby', tabs[channel === 'email' ? 1 : 0].id);
+          } else {
+            fields.removeAttribute('role');
+            fields.removeAttribute('aria-labelledby');
+          }
+          cancelBusy();
+          syncCooldown();
+          if (focus === 'title') { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+          if (focus === 'identity') identity.focus({ preventScroll: true });
+          if (accounts) requestAnimationFrame(syncFade);
+        };
+        const clearFeedback = () => { errorFor(identity); errorFor(secret); hideAgreementTip(); announce(''); };
+        const changeView = next => {
+          saveDraft();
+          view = next;
+          password = false;
+          if (next === 'register') channel = 'phone';
+          identity.value = drafts[channel].identity;
+          secret.value = drafts[channel].secret;
+          clearFeedback();
+          refresh('title');
+        };
+        find('[data-auth-login]').addEventListener('click', () => changeView('login'));
+        back.addEventListener('click', () => changeView(view === 'accounts' ? 'login' : 'register'));
+        tabs.forEach((tab, tabIndex) => {
+          const select = () => {
+            saveDraft();
+            channel = tabIndex ? 'email' : 'phone';
+            password = false;
+            identity.value = drafts[channel].identity;
+            secret.value = drafts[channel].secret;
+            clearFeedback();
+            refresh();
+          };
+          tab.addEventListener('click', select);
+          tab.addEventListener('keydown', event => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+            const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - tabIndex;
+            tabs[next].click();
+            tabs[next].focus();
+          });
+        });
+        methodButton.addEventListener('click', () => {
+          if (!password) saveDraft();
+          password = !password;
+          secret.value = password ? '' : drafts[channel].secret;
+          clearFeedback();
+          refresh();
+          secret.focus();
+        });
+        identity.addEventListener('input', () => {
+          cancelBusy();
+          if (channel === 'phone') identity.value = identity.value.replace(/\D/g, '').slice(0, 11);
+          errorFor(identity);
+          errorFor(secret);
+          secret.value = '';
+          drafts[channel].secret = '';
+          hideAgreementTip();
+          syncCooldown();
+        });
+        identity.addEventListener('blur', () => { if (identity.value) validateIdentity(); });
+        secret.addEventListener('input', () => {
+          cancelBusy();
+          if (!password) secret.value = secret.value.replace(/\D/g, '').slice(0, 6);
+          errorFor(secret);
+          hideAgreementTip();
+        });
+        agreement.addEventListener('change', () => { cancelBusy(); hideAgreementTip(); });
+        codeButton.addEventListener('click', () => {
+          if (!validateIdentity()) { identity.focus(); return; }
+          syncCooldown();
+          if (codeButton.disabled) return;
+          authIssuedCodes.add(key());
+          authCooldowns.set(key(), Date.now() + 60000);
+          errorFor(secret);
+          syncCooldown();
+          announce('本地预览验证码：4874');
+          secret.focus();
+        });
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          if (submit.disabled || view === 'accounts') return;
+          hideAgreementTip();
+          if (!validateIdentity()) { identity.focus(); return; }
+          const value = secret.value.trim();
+          const secretError = password
+            ? (!value ? '密码不能为空' : value !== 'Laike2026' ? '密码错误，请重新输入' : '')
+            : (!value ? '请输入验证码' : value !== authPreviewCode ? '验证码错误，请重新输入' : !authIssuedCodes.has(key()) ? '请先发送验证码' : '');
+          errorFor(secret, secretError);
+          if (secretError) { secret.focus(); return; }
+          if (!agreement.checked) {
+            setHidden(tooltip, false);
+            agreement.setAttribute('aria-describedby', tooltip.id);
+            agreement.focus({ preventScroll: true });
+            announce('请先同意用户协议再登录');
+            return;
+          }
+          submit.disabled = true;
+          submit.setAttribute('aria-busy', 'true');
+          submit.textContent = view === 'register' ? '入驻中' : '登录中';
+          busyTimer = setTimeout(() => {
+            busyTimer = 0;
+            saveDraft();
+            view = 'accounts';
+            clearFeedback();
+            list.scrollTop = 0;
+            refresh('title');
+            announce('请选择门店账号');
+          }, 500);
+        });
+        form.addEventListener('keydown', event => { if (event.key === 'Escape') hideAgreementTip(); });
+        list.addEventListener('scroll', syncFade, { passive: true });
+        const controller = {
+          syncCooldown,
+          showRegistration: () => changeView('register'),
+          suspend: () => { cancelBusy(); hideAgreementTip(); }
+        };
+        authControllers.set(form, controller);
+        refresh();
+      });
+      // Use absolute deadlines so the countdown stays correct after a hidden tab resumes.
+      setInterval(() => authControllers.forEach(controller => controller.syncCooldown()), 1000);
+      document.addEventListener('visibilitychange', () => authControllers.forEach(controller => controller.syncCooldown()));
+
       const siteNav = document.getElementById('siteNav');
       const heroSubmit = document.querySelector('.hero-submit');
       const navRegisterSlot = document.querySelector('.nav-register-slot');
@@ -760,10 +1194,12 @@
       document.querySelectorAll('[data-open-register]').forEach((trigger) => {
         trigger.addEventListener('click', (event) => {
           event.preventDefault();
+          authControllers.get(joinModal.querySelector('.auth-form')).showRegistration();
           joinModal.showModal();
           joinModalClose.focus();
         });
       });
+      joinModal.addEventListener('close', () => authControllers.get(joinModal.querySelector('.auth-form')).suspend());
       joinModalClose.addEventListener('click', () => joinModal.close());
       joinModal.addEventListener('click', (event) => {
         if (event.target === joinModal) joinModal.close();
@@ -778,7 +1214,9 @@
       const pendingCases = new Set();
       const skipIntro = reduced || scrollY > 80 || (location.hash && location.hash !== '#top');
       let introElapsed = Boolean(skipIntro);
-      const initialHeroImage = heroPanels[0].querySelector('.hero-bg');
+      // Reveal timing follows the local poster, including when video playback is deferred.
+      const initialHeroImage = new Image();
+      initialHeroImage.src = heroVideos[0].poster;
       let introImageReady = Boolean(skipIntro || initialHeroImage.complete);
       const revealItem = (item) => {
         item.classList.add('visible');
@@ -978,21 +1416,21 @@
       casePlaybackObserver.observe(caseTrack);
       renderCases();
 
-      // Figma: rotate industry figures every three seconds; hovering a card pins its figures.
+      // Each rendered card owns its figures, so every supported card count shares the same interactions.
       const industrySection = document.getElementById('industries');
       const industryGrid = industrySection.querySelector('.industry-grid');
       const industryTitle = document.getElementById('industry-title');
       const industryCategory = industryTitle.querySelector('.industry-category');
       const industryCards = [...industryGrid.querySelectorAll('.industry-card')];
-      const industryFigures = [
-        { name: '吃喝玩乐', merchants: '1000w+', customers: '150+', sales: '1.2w+' },
-        { name: '便捷生活', merchants: '200w+', customers: '100+', sales: '1.3w+' },
-        { name: '旅游出行', merchants: '60w+', customers: '100+', sales: '1.8w+' },
-        { name: '教育医疗', merchants: '30w+', customers: '60+', sales: '1.1w+' },
-      ];
+      const industryFigures = industryCards.map(card => ({
+        name: card.querySelector('h3').textContent.trim(),
+        merchants: card.dataset.merchants,
+        customers: card.dataset.customers,
+        sales: card.dataset.sales,
+      }));
       const industryValues = [...industryTitle.querySelectorAll('[data-industry-field]')];
       const industryValueTimers = new Map();
-      let industryIndex = 0;
+      let industryIndex = -1;
       let industryTimer = 0;
       let industryVisible = false;
       let industryHovered = false;
@@ -1138,6 +1576,7 @@
         }, 1200));
       };
       industryValues.forEach((element, index) => {
+        element.dataset.value = industryFigures[0][element.dataset.industryField];
         element.style.setProperty('--value-delay', `${index * 30}ms`);
         element.replaceChildren(element.dataset.industryField === 'name' ? industryTextLayer(element.dataset.value) : industryNumberLayer(element.dataset.value));
       });
@@ -1210,8 +1649,7 @@
           scheduleIndustryRotation();
         }, 3000);
       };
-      industrySection.dataset.activeIndustry = '0';
-      industryCards[0].classList.add('is-current');
+      selectIndustry(0);
       industryCategory.addEventListener('click', () => {
         selectIndustry((industryIndex + 1) % industryFigures.length);
         scheduleIndustryRotation();
